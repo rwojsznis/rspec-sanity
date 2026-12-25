@@ -1,7 +1,7 @@
 github.com/BurntSushi/toml v1.6.0 h1:dRaEfpa2VI55EwlIW72hMRHdWouJeRF7TPYhI+AUQjk=
 github.com/BurntSushi/toml v1.6.0/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2lLoLwho=
-github.com/andygrunwald/go-jira/v2 v2.0.0-20261224135542-46b5ec750a49 h1:My1IhACN+Wd9s01XjhQDObM2VqGsjjQYqKS8O8P/DeY=
-github.com/andygrunwald/go-jira/v2 v2.0.0-20261224135542-46b5ec750a49/go.mod h1:wbB3GjbnGPNLJLnM5d3vPR5TZa3TjhtA4z/7bwgVNtM=
+github.com/andygrunwald/go-jira/v2 v2.0.0-20261225103937-af07cdf0074d h1:2LoFHagOnWwjch64ew90vAKVUUX53tx/ODafhoI/YkI=
+github.com/andygrunwald/go-jira/v2 v2.0.0-20261225103937-af07cdf0074d/go.mod h1:wbB3GjbnGPNLJLnM5d3vPR5TZa3TjhtA4z/7bwgVNtM=
 github.com/fatih/structs v1.1.0 h1:Q7juDM0QtcnhCpeyLGQKyg4TOIghuNXrkL32pHAUMxo=
 github.com/fatih/structs v1.1.0/go.mod h1:9NiDSp5zOcgEDl+j00MP/WkGVPOlPRLejGD8Ga6PJ7M=
 github.com/golang-jwt/jwt/v5 v5.4.0 h1:jJN4zDEjOuLrf58D7fEGYMrWDiGczMt+IavHmCc8lvM=
