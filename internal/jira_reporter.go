@@ -77,7 +77,7 @@ func (jr *JiraReporter) ReportFlaky(flakies []RspecExample) error {
 	issues, _, err := jr.client.Issue.Search(
 		context.Background(),
 		query,
-		&jira.SearchOptions{
+		&jira.SearchOptionsV2{
 			MaxResults: 10,
 		})
 

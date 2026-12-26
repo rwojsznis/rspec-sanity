@@ -21,7 +21,7 @@ func TestJiraReporterCreatesIssueForNewFlakyFile(t *testing.T) {
 		assert.Equal(t, "token", password)
 
 		switch r.URL.Path {
-		case "/rest/api/2/search":
+		case "/rest/api/2/search/jql":
 			assert.Contains(t, r.URL.Query().Get("jql"), `text ~ "\"spec/flaky_spec.rb\""`)
 			assert.Equal(t, "10", r.URL.Query().Get("maxResults"))
 			_, _ = w.Write([]byte(`{"issues":[],"total":0}`))
@@ -52,7 +52,7 @@ func TestJiraReporterCommentsOnExactExistingIssue(t *testing.T) {
 	var comment JiraSimpleComment
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/rest/api/2/search":
+		case "/rest/api/2/search/jql":
 			_, _ = w.Write([]byte(`{"issues":[` +
 				`{"id":"1","key":"APP-1","fields":{"summary":"another issue"}},` +
 				`{"id":"2","key":"APP-2","fields":{"summary":"spec/flaky_spec.rb"}}],"total":2}`))
@@ -76,7 +76,7 @@ func TestJiraReporterFallsBackToFirstSearchResult(t *testing.T) {
 	commented := false
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
-		case "/rest/api/2/search":
+		case "/rest/api/2/search/jql":
 			_, _ = w.Write([]byte(`{"issues":[{"id":"1","key":"APP-1","fields":{"summary":"similar issue"}}],"total":1}`))
 		case "/rest/api/2/issue/1/comment":
 			commented = true
@@ -139,7 +139,7 @@ func TestJiraReporterReturnsCreateAndCommentErrors(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				if r.URL.Path == "/rest/api/2/search" {
+				if r.URL.Path == "/rest/api/2/search/jql" {
 					_, _ = w.Write([]byte(tt.search))
 					return
 				}
