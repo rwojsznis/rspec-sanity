@@ -21,13 +21,11 @@ func NewGithubReporter(gc *GithubConfig) *GithubReporter {
 }
 
 func (gr *GithubReporter) Init() error {
-	ctx := context.Background()
 	ts := oauth2.StaticTokenSource(
 		&oauth2.Token{AccessToken: gr.config.GetToken()},
 	)
-	tc := oauth2.NewClient(ctx, ts)
 
-	client, err := github.NewClient(github.WithHTTPClient(tc))
+	client, err := github.NewClient(github.WithTokenSource(ts))
 	if err != nil {
 		return err
 	}
