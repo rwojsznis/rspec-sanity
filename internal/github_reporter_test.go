@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/google/go-github/v93/github"
+	"github.com/google/go-github/v94/github"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -187,7 +187,7 @@ func githubTestClient(t *testing.T, server *httptest.Server) *github.Client {
 	t.Helper()
 	baseURL := server.URL + "/"
 	client, err := github.NewClient(
-		github.WithHTTPClient(server.Client()),
+		github.WithTransport(server.Client().Transport),
 		github.WithURLs(&baseURL, &baseURL),
 	)
 	require.NoError(t, err)
